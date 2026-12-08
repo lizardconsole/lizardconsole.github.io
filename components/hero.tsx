@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { GITHUB_URL, LICENSE_NAME, LICENSE_URL } from "@/lib/site";
+import { GITHUB_URL, LICENSE_NAME, LICENSE_URL, DUCKDB } from "@/lib/site";
 import { useGallery } from "./gallery-provider";
 import { GridGlow } from "./grid-glow";
 
 const HERO_SHOT = "/screenshots/federated-orders-customers.png";
 
-const engines = ["PostgreSQL", "MySQL", "MongoDB", "CSV · Parquet · XLSX", "Joins on DuckDB 2.0"];
+const engines = ["PostgreSQL", "MySQL", "MongoDB", "CSV · Parquet · XLSX", `Joins on ${DUCKDB}`];
 
 export function Hero() {
   const gallery = useGallery();

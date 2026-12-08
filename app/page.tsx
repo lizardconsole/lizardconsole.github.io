@@ -16,15 +16,14 @@ import { ComparisonStrip } from "@/components/comparison-strip";
 import { Quickstart } from "@/components/quickstart";
 import { CallToActionBand } from "@/components/call-to-action-band";
 import { Footer } from "@/components/footer";
-import { GITHUB_URL } from "@/lib/site";
+import { GITHUB_URL, DUCKDB } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "Lizard Console",
-  description:
-    "Self-hosted data console for your Postgres, MySQL and MongoDB fleet: auto-generated CRUD UI, natural-language querying, and dashboards that join across databases on DuckDB 2.0.",
-  keywords: "database admin console, DuckDB, DuckDB 2.0, federated SQL, Postgres, MySQL, MongoDB",
+  description: `Self-hosted data console for your Postgres, MySQL and MongoDB fleet: auto-generated CRUD UI, natural-language querying, and dashboards that join across databases on ${DUCKDB}.`,
+  keywords: `database admin console, DuckDB, ${DUCKDB}, federated SQL, Postgres, MySQL, MongoDB`,
   url: "https://lizardconsole.github.io",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Self-hosted via Node.js or Docker (Linux, macOS, Windows)",

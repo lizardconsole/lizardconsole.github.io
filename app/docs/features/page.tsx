@@ -43,6 +43,16 @@ export default function FeaturesPage() {
       <ul>
         <li>Browse, filter, sort, and edit every table across every schema and database.</li>
         <li>
+          <strong>Sizes at a glance</strong>: every table card shows its row estimate and on-disk size (data plus indexes), and the
+          connection header shows the database&apos;s total size. Sort tables by name, size or rows; the choice stays in the URL, so a link
+          opens the same view. Sizes come from the database&apos;s own statistics, so nothing is scanned.
+        </li>
+        <li>
+          <strong>Keys &amp; indexes</strong> on one page per table: primary key, unique constraints and indexes with their columns in
+          order, marked partial, by method, invalid, or with a MongoDB <strong>TTL</strong> (&quot;expires after 30 days&quot;), plus a
+          summary of the columns that are fast to sort and filter by.
+        </li>
+        <li>
           <strong>Reference columns render as labels, not ids</strong> — a foreign key (real or virtual) becomes a searchable picker showing
           the display column you nominate, falling back to the raw value when a row has no label.
         </li>
@@ -213,7 +223,9 @@ export default function FeaturesPage() {
         <li>
           <strong>Connection doctor</strong> reads a connection&apos;s schema, finds joins the schema implies but never declared, and
           suggests readable labels for cryptic table names. Applying the findings saves virtual relationships and labels in Lizard&apos;s
-          metadata; your database is untouched.
+          metadata; your database is untouched. Each suggested join is test-queried before it&apos;s offered; a check that runs longer than{" "}
+          <code>LIZARD_LLM_DOCTOR_PROBE_TIMEOUT_MS</code> (15 seconds by default, 30 at most) is marked unchecked rather than holding up the
+          rest, so one un-indexed collection can&apos;t stall the doctor.
         </li>
         <li>
           <strong>Generate a dashboard</strong> from a description. The AI plans the panels, runs every query, sends any query that fails

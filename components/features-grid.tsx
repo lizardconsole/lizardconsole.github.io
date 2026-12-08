@@ -6,6 +6,7 @@ import { motion, MotionConfig, type Variants } from "motion/react";
 import { Check, Loader2 } from "lucide-react";
 import { SectionHeader } from "./section-header";
 import { useGallery } from "./gallery-provider";
+import { DUCKDB } from "@/lib/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -253,7 +254,7 @@ export function FeaturesGrid() {
             <Cell
               index={0}
               title="Join across services"
-              desc="Reads span databases and engines through an embedded, read-only DuckDB 2.0. Writes always go to the one owning database."
+              desc={`Reads span databases and engines through an embedded, read-only ${DUCKDB}. Writes always go to the one owning database.`}
             >
               <FederationSnippet />
             </Cell>

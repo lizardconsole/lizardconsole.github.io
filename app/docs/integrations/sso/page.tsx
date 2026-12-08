@@ -135,11 +135,33 @@ COOKIE_SECURE=true`}</Code>
 
       <h2>Provider setup</h2>
       <h3>Microsoft Entra ID</h3>
-      <p>
-        Issuer: <code>https://login.microsoftonline.com/&lt;tenant-id&gt;/v2.0</code>. Define app roles (<code>admin</code>,{" "}
-        <code>finance:reader</code>, …) on the app registration and assign them under Enterprise applications → Users and groups. Entra
-        emits them as <code>roles</code> by default. Enable the optional <code>email</code> claim.
-      </p>
+      <p>Entra puts the tenant and the API version in the issuer path:</p>
+      <Code>{`LIZARD_SSO_URL=https://<application-id>:<secret-value>@login.microsoftonline.com/<tenant-id>/v2.0?name=Microsoft`}</Code>
+      <ul>
+        <li>
+          <code>&lt;application-id&gt;</code> is the app registration’s <em>Application (client) ID</em> and <code>&lt;tenant-id&gt;</code>{" "}
+          its <em>Directory (tenant) ID</em>. A verified domain such as <code>acme.onmicrosoft.com</code> works in place of the tenant ID.
+        </li>
+        <li>
+          Use the client secret’s <strong>Value</strong>, not its <em>Secret ID</em>. Entra shows the value only once, when you create it.
+        </li>
+        <li>
+          Keep <code>/v2.0</code> at the end. Without it Entra serves its v1 metadata, whose issuer (
+          <code>https://sts.windows.net/&lt;tenant-id&gt;/</code>) doesn’t match.
+        </li>
+        <li>
+          Use your own tenant, never <code>common</code>, <code>organizations</code> or <code>consumers</code>: their metadata has a{" "}
+          <code>{"{tenantid}"}</code> placeholder as the issuer, so sign-in fails.
+        </li>
+        <li>
+          Define app roles (<code>admin</code>, <code>finance:reader</code>, …) on the app registration and assign them under Enterprise
+          applications → Users and groups. Entra emits them as <code>roles</code> by default.
+        </li>
+        <li>
+          Enable the optional <code>email</code> claim. Entra doesn’t send <code>email_verified</code>, so an Entra sign-in can create a new
+          account but can’t link to an existing Lizard account with the same email.
+        </li>
+      </ul>
       <h3>Okta</h3>
       <p>
         Issuer: <code>https://&lt;org&gt;.okta.com/oauth2/default</code>. Add a <code>roles</code> claim to the authorization server and

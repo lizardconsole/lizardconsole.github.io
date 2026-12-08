@@ -3,6 +3,7 @@ import { SerwistProvider } from "@serwist/turbopack/react";
 import NextTopLoader from "nextjs-toploader";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
+import { DUCKDB } from "@/lib/site";
 
 const siteUrl = "https://lizardconsole.github.io";
 
@@ -12,8 +13,7 @@ export const metadata: Metadata = {
     default: "Lizard Console — one console for every database you run",
     template: "%s · Lizard Console"
   },
-  description:
-    "Point Lizard Console at one or many Postgres, MySQL, and MongoDB databases and get an auto-generated CRUD UI, natural-language querying, and prompt-driven charts across the fleet, with cross-database joins powered by DuckDB 2.0 — 100% self-hosted, zero schema pollution.",
+  description: `Point Lizard Console at one or many Postgres, MySQL, and MongoDB databases and get an auto-generated CRUD UI, natural-language querying, and prompt-driven charts across the fleet, with cross-database joins powered by ${DUCKDB} — 100% self-hosted, zero schema pollution.`,
   applicationName: "Lizard Console",
   keywords: [
     "Lizard Console",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "self-hosted data console",
     "multi-database console",
     "DuckDB",
-    "DuckDB 2.0",
+    DUCKDB,
     "DuckDB federated query",
     "cross-database SQL",
     "query CSV and Parquet with SQL"

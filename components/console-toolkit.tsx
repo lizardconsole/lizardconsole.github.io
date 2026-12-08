@@ -33,6 +33,14 @@ const tools = [
   {
     title: "Search everything",
     desc: "Press ⌘K to jump to any table or record. Type connection/table to scope the search."
+  },
+  {
+    title: "Sizes at a glance",
+    desc: "Every table shows its rows and size on disk, with the database total up top. Sort by name, size or rows."
+  },
+  {
+    title: "Keys & indexes",
+    desc: "Primary keys, unique constraints and indexes on one page, including MongoDB TTLs and partial indexes."
   }
 ];
 

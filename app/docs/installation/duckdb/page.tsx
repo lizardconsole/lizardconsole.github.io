@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/prose";
+import { DUCKDB } from "@/lib/site";
 import { Code } from "@/components/code";
 
 export const metadata: Metadata = {
   title: "DuckDB engine",
-  description:
-    "Run federated queries on DuckDB 2.0: an embedded in-memory DuckDB, an embedded disk-spilling one, or a remote DuckDB server."
+  description: `Run federated queries on ${DUCKDB}: an embedded in-memory DuckDB, an embedded disk-spilling one, or a remote DuckDB server.`
 };
 
 export default function DuckdbPage() {
@@ -76,7 +76,7 @@ export default function DuckdbPage() {
 
       <h2>DuckDB server</h2>
       <p>
-        A DuckDB server (DuckDB 2.0 or later, Quack protocol) takes federated work off the Lizard process. Start one with{" "}
+        A DuckDB server ({DUCKDB} or later, Quack protocol) takes federated work off the Lizard process. Start one with{" "}
         <code>duckdb -serve</code>, which prints its address and token, or from SQL:
       </p>
       <Code>{`CALL quack_serve('quack:localhost:9494', token = '…');`}</Code>

@@ -28,6 +28,10 @@ export default function RoadmapPage() {
           Five view types per table (table, kanban, gallery, calendar, tree), saved and shareable views, bulk edit and delete, row
           duplication, many-to-many links from junction tables, comments on records, CSV/JSON/NDJSON import, and ⌘K search.
         </li>
+        <li>
+          Table and database sizes on the browse page, sorting by name, size or rows, and a keys &amp; indexes page per table that shows
+          MongoDB TTLs.
+        </li>
         <li>File connections: CSV, TSV, JSON, NDJSON, Parquet, XLSX and Avro uploads queried like tables.</li>
         <li>
           Virtual relationships across connections and engines, with composite keys and fixed-value conditions, and no DDL on your
@@ -35,7 +39,7 @@ export default function RoadmapPage() {
         </li>
         <li>
           AI that does the setup: a connection doctor that finds undeclared joins and readable labels, dashboard generation from a
-          description, and an index doctor for slow dashboards.
+          description, and an index doctor for slow dashboards. Works with Gemini as well as Anthropic, OpenAI and DeepSeek.
         </li>
         <li>
           Natural-language querying via an on-demand, tool-calling AI agent — schema exploration streams live, the generated SQL is always
