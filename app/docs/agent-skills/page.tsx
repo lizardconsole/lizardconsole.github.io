@@ -86,13 +86,13 @@ to build a dashboard of weekly signups by country from users_service.`}</Code>
 
       <h2>What it costs your context</h2>
       <p>
-        Installed skills load in stages. Until a request matches, an agent holds only each skill’s name and one-line description, about 380
+        Installed skills load in stages. Until a request matches, an agent holds only each skill’s name and one-line description, about 240
         tokens for all three together. A skill’s instructions load only in a conversation that needs them, and each reference file only when
         the task reaches it. Plugins that make context heavy are usually those that bring MCP servers, whose tool definitions load into
         every conversation; Lizard’s plugin has none.
       </p>
       <p>
-        Using a skill by URL skips even those 380 tokens, but the conversation that uses it reads the whole instructions up front. Install
+        Using a skill by URL skips even those 240 tokens, but the conversation that uses it reads the whole instructions up front. Install
         if you work with Lizard often; use the URL for the occasional job.
       </p>
 

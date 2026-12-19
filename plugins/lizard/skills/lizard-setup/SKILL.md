@@ -1,58 +1,42 @@
 ---
 name: lizard-setup
-description: Deploy and configure Lizard Console, the self-hosted data console for Postgres, MySQL, MongoDB and Delta Lake. Use when installing Lizard with Docker, Docker Compose or Node; writing its .env or docker-compose.yml; choosing SQLite or Postgres for metadata, SQLite or Redis for cache, or an in-memory, disk-spilling or server DuckDB engine; connecting an LLM provider; setting up single sign-on (Entra ID, Okta, Keycloak); registering S3, GCS, Azure or local storage; enabling backup; or debugging a Lizard install that won't start.
+description: Deploy and configure Lizard Console with Docker, Docker Compose or Node: .env and docker-compose.yml, metadata (SQLite/Postgres), cache (Redis), storage and Delta Lake, DuckDB engine, LLM providers, single sign-on, backup, and startup errors.
 ---
 
 # Lizard setup
 
-Lizard Console is one Next.js process (Docker image `ghcr.io/lizardconsole/lizard:latest`, port `3111`, state in `/app/data`, health check at `/api/health`). Everything is configured with environment variables. Your job is usually to produce a `.env`, a `docker run` command or a `docker-compose.yml`, and to explain any choice the user has to make.
+Image `ghcr.io/lizardconsole/lizard:latest`, port `3111`, state in `/app/data`, health at `/api/health`. Configuration is environment variables only; connections and storages are added later in the UI. Exact settings are in [references/settings.md](references/settings.md); don't invent names.
 
-## Rules that are easy to get wrong
+## Rules
 
-1. **`LIZARD_ENCRYPTION_KEY` is the only required setting.** Any random string works. It encrypts stored database passwords and storage credentials. Generate it once and never change it: a new key can't decrypt anything saved under the old one, so every connection password would have to be re-entered. Never generate it inside a run command (`-e LIZARD_ENCRYPTION_KEY=$(…)`), because that makes a new key on every start.
-2. **AI is optional.** Without `LIZARD_LLM_URL` everything except AI features works.
-3. **Settings that take a path are URLs**: `sqlite:///abs/path`, `sqlite://./rel/path`, `file:///abs/dir`, `file://./rel/dir`. Write `#`, `?` and `%` in paths as `%23`, `%3F`, `%25`. Credentials go in the URL's user and password slots; percent-encode `@ : / ? # %` inside them.
-4. **Values are used exactly as written.** An empty value (`X=`) or a stray space (`LIZARD_FEATURES=import, export`) stops startup with an error naming the setting. To use a default, leave the setting out entirely.
-5. **Durations are milliseconds** unless the name ends in a unit (`_SECONDS`, `_DAYS`). Switches take `true`/`false`/`1`/`0`; choices are lowercase.
-6. **Lizard never writes DDL or its own state to the user's databases.** The one exception is the index doctor, which runs `CREATE INDEX` only when a user with write access clicks Apply.
+- `LIZARD_ENCRYPTION_KEY` is the only required setting: any random string, set once and never changed (a new key can't decrypt stored passwords). Never generate it inside a run command.
+- AI is optional: everything but AI features works without `LIZARD_LLM_URL`.
+- Path settings are URLs (`sqlite:///abs`, `sqlite://./rel`, `file:///abs`); credentials go in the URL's user and password, percent-encoded.
+- Values are used exactly: an empty value or a stray space stops startup. Leave a setting out to get its default.
+- Durations are milliseconds unless the name ends in `_SECONDS` or `_DAYS`.
+- Several instances need the same key, Postgres metadata, Redis cache, and object storage for files.
 
-## Choosing a deployment
+## Minimal
 
-| Need                                    | Choose                                                               |
-| --------------------------------------- | -------------------------------------------------------------------- |
-| Try it or run one instance              | Docker with SQLite metadata and in-memory DuckDB (the defaults)      |
-| Several replicas behind a load balancer | Postgres metadata + Redis cache + S3/GCS/Azure for uploads           |
-| Large cross-database joins              | `LIZARD_DUCKDB_URL=file:///app/data/duckdb` so queries spill to disk |
-| Federation on its own machine           | A DuckDB server (`LIZARD_DUCKDB_URL=https://:<token>@host:port`)     |
-| Company sign-in                         | `LIZARD_SSO_URL` (OpenID Connect)                                    |
-
-Read the matching reference before writing config:
-
-- [references/deployment.md](references/deployment.md): Docker, Docker Compose, Node, production checklist
-- [references/databases.md](references/databases.md): connecting Postgres, MySQL and MongoDB, and the credentials each needs
-- [references/metadata-and-cache.md](references/metadata-and-cache.md): `LIZARD_METADATA_URL`, `LIZARD_CACHE_URL`, running several instances
-- [references/storage.md](references/storage.md): Settings → Storage, Delta Lake, Iceberg, DuckDB files, `LIZARD_STORAGE_URL` uploads
-- [references/duckdb.md](references/duckdb.md): `LIZARD_DUCKDB_URL` modes and the DuckDB server
-- [references/llm.md](references/llm.md): `LIZARD_LLM_URL` for every provider and gateway
-- [references/sso.md](references/sso.md): sign-in modes, OIDC, the `roles` claim, provider recipes
-- [references/configuration.md](references/configuration.md): every other setting, optional features, logging, audit retention
-
-## Minimal working install
-
-```sh
-echo "LIZARD_ENCRYPTION_KEY=<a random string>" > .env
-docker run -d --name lizard -p 3111:3111 --env-file .env -v lizard_data:/app/data ghcr.io/lizardconsole/lizard:latest
+```yaml
+services:
+  lizard:
+    image: ghcr.io/lizardconsole/lizard:latest
+    ports: ["3111:3111"]
+    environment:
+      LIZARD_ENCRYPTION_KEY: <a random string>
+    volumes: ["lizard_data:/app/data"]
+    restart: unless-stopped
+volumes:
+  lizard_data:
 ```
 
-Then open `http://localhost:3111`. The first visitor creates the admin account (or set `LIZARD_ADMIN_PASSWORD` for an unattended install). Connections are added in the UI under Settings → Connections, not in environment variables.
+With `docker run`, keep the key in `.env` and pass `--env-file .env`. From source: put the key in `.env`, then `npm install && npm run dev`. The first visitor creates the admin, or set `LIZARD_ADMIN_PASSWORD`. In production add `LIZARD_COOKIE_SECURE=true`, HTTPS, and forwarded headers or `LIZARD_PUBLIC_URL`.
 
-## When Lizard won't start
+## Database users
 
-Startup errors name the setting at fault. The common causes:
+A connection has read credentials and optional write ones; AI, chart and browse queries always use the read ones. Postgres and MySQL: a read-only user, plus a write user only if rows should be editable. **MongoDB needs separate users**: `read` role for reads, `readWrite` only for writes, because MongoDB can't enforce read-only queries any other way.
 
-- `LIZARD_ENCRYPTION_KEY` missing.
-- An empty or space-containing value; remove the setting or fix the value.
-- An invalid `LIZARD_LLM_URL` (missing `model`, or a non-official host without `provider`).
-- `LIZARD_AUTH_MODE=sso` or `hybrid` without `LIZARD_SSO_URL`, or `password` with it set.
-- A `LIZARD_DUCKDB_URL` server URL with no port, a short or missing token, a path, or query parameters.
-- An unknown name in `LIZARD_FEATURES`.
+## Won't start
+
+The error names the setting. Usually: missing key, an empty or spaced value, an invalid `LIZARD_LLM_URL` (no `model`, or no `provider` on a non-official host), `LIZARD_AUTH_MODE` contradicting `LIZARD_SSO_URL`, a DuckDB server URL without port or token, or an unknown name in `LIZARD_FEATURES`.
