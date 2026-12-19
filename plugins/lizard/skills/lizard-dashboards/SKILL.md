@@ -14,10 +14,27 @@ Output one JSON document for the user to paste into Lizard's **Dashboards → Im
 
 ## Queries
 
-- `target: "single"`: exactly one connection; `dialect` is its engine: `postgres`, `mysql`, or `duckdb` for file and lake connections.
-- `target: "federated"`: `dialect: "duckdb"`, every connection listed, tables fully qualified: `conn.schema.table` (MySQL `conn.database.table`, MongoDB `conn.database.collection`).
-- MongoDB works only in federated panels.
-- One read-only `SELECT`, no comments. Results are capped, so aggregate in SQL and alias computed columns: views refer to the aliases.
+| Panel reads                      | `target`    | `dialect`            | Query                               |
+| -------------------------------- | ----------- | -------------------- | ----------------------------------- |
+| One Postgres or MySQL connection | `single`    | `postgres` / `mysql` | SQL with names as in that database  |
+| One file or lake connection      | `single`    | `duckdb`             | DuckDB SQL, bare table names        |
+| One MongoDB connection           | `single`    | `mongo`              | A MongoDB shell query (below)       |
+| Several connections, any engines | `federated` | `duckdb`             | DuckDB SQL, every connection listed |
+
+- In federated SQL that reads **one** connection, bare names work: they resolve in its default schema (`public` for Postgres, the database for MySQL and MongoDB, `main` for files). With **several**, qualify every table: `conn.schema.table` (MySQL `conn.database.table`, MongoDB `conn.database.collection`).
+- SQL is one read-only `SELECT`, no comments. Results are capped, so aggregate in the query and alias computed columns: views refer to the result's column names.
+
+### MongoDB
+
+A single read-only shell query on one collection, as you'd write in `mongosh`. Use `countDocuments()` rather than `.count()`. `$out`, `$merge`, `$where`, `$function` and `$accumulator` are rejected. Shape output with `$group` and `$project` so fields have the names the view uses. For an optional filter, put the comma inside the block: `{ $match: { paid: true [[, status: { $in: [${statuses}] } ]] } }`.
+
+```js
+db.orders.aggregate([
+  { $match: { created_at: { $gte: ISODate("${datetime.from}"), $lte: ISODate("${datetime.to}") } } },
+  { $group: { _id: "$status", orders: { $sum: 1 } } },
+  { $project: { _id: 0, status: "$_id", orders: 1 } }
+]);
+```
 
 ## Variables
 
@@ -29,7 +46,7 @@ Output one JSON document for the user to paste into Lizard's **Dashboards → Im
 | multiselect (items arrive quoted)       | `IN (${regions})`                 |
 | number                                  | `${top}`                          |
 
-An empty variable becomes `NULL`, so put optional filters in `[[ AND region IN (${regions}) ]]`. The built-in range: set `"showDatetime": true` and use `'${datetime.from}'` / `'${datetime.to}'`; `datetimeDefault` is `{ "from", "to" }` with `now`, `now-30d`, `now/d`, `now/y`, `now-1y/y` or ISO dates. `datetime` and `q` are reserved names.
+In MongoDB queries use double quotes (`"${status}"`, `ISODate("${datetime.from}")`) and `{ $in: [${regions}] }` for multiselect. An empty variable becomes `NULL` (`null` in MongoDB), so wrap optional filters in `[[ … ]]`, which drops when its variable is empty: `[[ AND region IN (${regions}) ]]`. The built-in range: set `"showDatetime": true` and use `'${datetime.from}'` / `'${datetime.to}'`; `datetimeDefault` is `{ "from", "to" }` with `now`, `now-30d`, `now/d`, `now/y`, `now-1y/y` or ISO dates. `datetime` and `q` are reserved names.
 
 ## Views and layout
 

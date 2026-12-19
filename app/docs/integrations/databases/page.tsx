@@ -43,7 +43,7 @@ export default function DatabasesPage() {
           <tr>
             <td>MongoDB</td>
             <td>Yes</td>
-            <td>Always through DuckDB</td>
+            <td>Native shell queries, or SQL through DuckDB</td>
             <td>Through DuckDB</td>
           </tr>
           <tr>
@@ -96,8 +96,8 @@ export default function DatabasesPage() {
       <h2>MongoDB</h2>
       <p>
         MongoDB has no schema to read, so Lizard infers one by sampling documents. Collections get the same grid, filters and
-        single-document editing as tables. MongoDB has no SQL dialect of its own, so SQL and AI queries against it always run through
-        DuckDB, even for a single connection.
+        single-document editing as tables. On a single connection, the query console, the AI and dashboards use MongoDB’s own shell syntax,
+        such as <code>{"db.orders.aggregate([...])"}</code>. SQL over MongoDB, and joins with other connections, run through DuckDB.
       </p>
 
       <h2>Delta Lake and files in storage</h2>
