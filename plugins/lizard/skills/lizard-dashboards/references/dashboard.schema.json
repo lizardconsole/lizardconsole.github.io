@@ -1,0 +1,780 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "refreshSeconds": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "shared": {
+      "type": "boolean"
+    },
+    "teams": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "showDatetime": {
+      "type": "boolean"
+    },
+    "datetimeDefault": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "minutes",
+                    "hours",
+                    "days",
+                    "weeks",
+                    "months",
+                    "years",
+                    "today",
+                    "this_year",
+                    "last_year"
+                  ]
+                }
+              },
+              "required": [
+                "unit"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-zA-Z]\\w*$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "text"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "label",
+              "type",
+              "value"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-zA-Z]\\w*$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "number"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "label",
+              "type",
+              "value"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-zA-Z]\\w*$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "select"
+              },
+              "source": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "static"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "value"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "options"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "query"
+                      },
+                      "target": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "federated"
+                        ]
+                      },
+                      "connections": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "sql": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "dialect": {
+                        "type": "string",
+                        "enum": [
+                          "postgres",
+                          "mysql",
+                          "duckdb",
+                          "mongo"
+                        ]
+                      },
+                      "valueField": {
+                        "type": "string"
+                      },
+                      "labelField": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "target",
+                      "connections",
+                      "sql",
+                      "dialect"
+                    ]
+                  }
+                ]
+              },
+              "value": {
+                "type": "string"
+              },
+              "allowEmpty": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "label",
+              "type",
+              "source",
+              "value"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-zA-Z]\\w*$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "multiselect"
+              },
+              "source": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "static"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "value"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "options"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "query"
+                      },
+                      "target": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "federated"
+                        ]
+                      },
+                      "connections": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "sql": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "dialect": {
+                        "type": "string",
+                        "enum": [
+                          "postgres",
+                          "mysql",
+                          "duckdb",
+                          "mongo"
+                        ]
+                      },
+                      "valueField": {
+                        "type": "string"
+                      },
+                      "labelField": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "target",
+                      "connections",
+                      "sql",
+                      "dialect"
+                    ]
+                  }
+                ]
+              },
+              "values": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "label",
+              "type",
+              "source"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-zA-Z]\\w*$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "daterange"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "includeTime": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "label",
+              "type",
+              "from",
+              "to",
+              "includeTime"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-zA-Z]\\w*$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "autocomplete"
+              },
+              "target": {
+                "type": "string",
+                "enum": [
+                  "single",
+                  "federated"
+                ]
+              },
+              "connections": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sql": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dialect": {
+                "type": "string",
+                "enum": [
+                  "postgres",
+                  "mysql",
+                  "duckdb",
+                  "mongo"
+                ]
+              },
+              "valueField": {
+                "type": "string"
+              },
+              "labelField": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "limit": {
+                "default": 50,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              },
+              "descriptionField": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "label",
+              "type",
+              "target",
+              "connections",
+              "sql",
+              "dialect",
+              "value"
+            ]
+          }
+        ]
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "y": {
+            "type": "number"
+          },
+          "collapsed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title",
+          "y",
+          "collapsed"
+        ]
+      }
+    },
+    "panels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "spec": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "query": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string",
+                    "enum": [
+                      "single",
+                      "federated"
+                    ]
+                  },
+                  "connections": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "sql": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "dialect": {
+                    "type": "string",
+                    "enum": [
+                      "postgres",
+                      "mysql",
+                      "duckdb",
+                      "mongo"
+                    ]
+                  }
+                },
+                "required": [
+                  "target",
+                  "connections",
+                  "sql",
+                  "dialect"
+                ]
+              },
+              "view": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "chart"
+                      },
+                      "chartType": {
+                        "type": "string",
+                        "enum": [
+                          "line",
+                          "area",
+                          "area-stacked",
+                          "bar",
+                          "bar-stacked",
+                          "bar-horizontal",
+                          "scatter",
+                          "pie",
+                          "donut",
+                          "heatmap",
+                          "gauge",
+                          "stat"
+                        ]
+                      },
+                      "xField": {
+                        "type": "string"
+                      },
+                      "yFields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "seriesField": {
+                        "type": "string"
+                      },
+                      "thresholds": {
+                        "type": "object",
+                        "properties": {
+                          "warn": {
+                            "type": "number"
+                          },
+                          "crit": {
+                            "type": "number"
+                          },
+                          "highIsBad": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "highIsBad"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "chartType",
+                      "yFields"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "table"
+                      },
+                      "columns": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "kanban"
+                      },
+                      "groupBy": {
+                        "type": "string"
+                      },
+                      "titleField": {
+                        "type": "string"
+                      },
+                      "keyField": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "groupBy"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "gallery"
+                      },
+                      "titleField": {
+                        "type": "string"
+                      },
+                      "imageField": {
+                        "type": "string"
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "fields"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "record"
+                      },
+                      "titleField": {
+                        "type": "string"
+                      },
+                      "subtitleField": {
+                        "type": "string"
+                      },
+                      "imageField": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  }
+                ]
+              },
+              "linkTo": {
+                "type": "object",
+                "properties": {
+                  "connection": {
+                    "type": "string"
+                  },
+                  "schema": {
+                    "type": "string"
+                  },
+                  "table": {
+                    "type": "string"
+                  },
+                  "keyField": {
+                    "type": "string"
+                  },
+                  "keyColumn": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "connection",
+                  "table",
+                  "keyField",
+                  "keyColumn"
+                ]
+              },
+              "cacheSeconds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3600
+              }
+            },
+            "required": [
+              "title",
+              "query",
+              "view"
+            ]
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "w": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "h": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "spec",
+          "x",
+          "y",
+          "w",
+          "h"
+        ]
+      }
+    }
+  },
+  "required": [
+    "name",
+    "variables",
+    "panels"
+  ],
+  "title": "Lizard dashboard",
+  "description": "A dashboard document for Lizard Console's Dashboards → Import."
+}

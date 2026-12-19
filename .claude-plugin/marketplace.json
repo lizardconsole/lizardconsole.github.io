@@ -1,0 +1,16 @@
+{
+  "name": "lizard-console",
+  "owner": {
+    "name": "Lizard Console"
+  },
+  "metadata": {
+    "description": "Agent skills for Lizard Console, the self-hosted data console for Postgres, MySQL, MongoDB and Delta Lake."
+  },
+  "plugins": [
+    {
+      "name": "lizard",
+      "source": "./plugins/lizard",
+      "description": "Agent skills for Lizard Console: setup, dashboards and modeling."
+    }
+  ]
+}

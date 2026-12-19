@@ -160,7 +160,7 @@ function FederationSnippet() {
   );
 }
 
-const fileTypes = ["orders.csv", "events.parquet", "targets.xlsx", "signups.ndjson"];
+const fileTypes = ["delta://lake/sales/orders", "iceberg://lake/events", "duckdb://exports/*.parquet", "duckdb://files/targets.xlsx"];
 
 function FileList() {
   return (
@@ -261,8 +261,8 @@ export function FeaturesGrid() {
 
             <Cell
               index={1}
-              title="Query files like tables"
-              desc="Upload CSV, JSON, Parquet, XLSX or Avro and join them against live databases."
+              title="Query your data lake in place"
+              desc="Delta Lake, Iceberg, Parquet, CSV and Excel straight from S3, GCS, Azure or a local folder, joined against live databases."
             >
               <FileList />
             </Cell>

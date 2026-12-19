@@ -4,7 +4,8 @@ import { Prose } from "@/components/prose";
 
 export const metadata: Metadata = {
   title: "Databases",
-  description: "Connect PostgreSQL, MySQL and MongoDB side by side, and query uploaded files like tables."
+  description:
+    "Connect PostgreSQL, MySQL and MongoDB side by side, and query Delta Lake tables, uploaded files and files in S3, GCS, Azure or a local folder like tables."
 };
 
 export default function DatabasesPage() {
@@ -46,6 +47,18 @@ export default function DatabasesPage() {
             <td>Through DuckDB</td>
           </tr>
           <tr>
+            <td>Delta Lake and Apache Iceberg</td>
+            <td>Read-only</td>
+            <td>Through DuckDB</td>
+            <td>Through DuckDB</td>
+          </tr>
+          <tr>
+            <td>Files in storage (Parquet, CSV, Excel, SQLite, DuckDB…)</td>
+            <td>Read-only</td>
+            <td>Through DuckDB</td>
+            <td>Through DuckDB</td>
+          </tr>
+          <tr>
             <td>Uploaded files</td>
             <td>Read-only</td>
             <td>Through DuckDB</td>
@@ -57,7 +70,7 @@ export default function DatabasesPage() {
       <h2>Connection names</h2>
       <p>
         A connection’s name is its alias in cross-database SQL, as in <code>users_service.public.customers</code>, so it must be a lowercase
-        identifier. Pick names that match your services.
+        identifier. Lizard matches names exactly, case included. Pick names that match your services.
       </p>
 
       <h2>Credentials</h2>
@@ -70,7 +83,8 @@ export default function DatabasesPage() {
       <h2>PostgreSQL</h2>
       <p>
         Every schema in the database is introspected: tables, columns, types, primary and foreign keys, enums, defaults and comments. Real
-        foreign keys become readable labels and pickers automatically.
+        foreign keys become readable labels and pickers automatically. Schemas and tables the read user has no access to are hidden, so
+        nothing appears in the sidebar only to fail when opened.
       </p>
 
       <h2>MySQL</h2>
@@ -86,11 +100,19 @@ export default function DatabasesPage() {
         DuckDB, even for a single connection.
       </p>
 
-      <h2>File connections</h2>
+      <h2>Delta Lake and files in storage</h2>
+      <p>
+        Register a bucket, container or folder once as a <Link href="/docs/integrations/storage">storage</Link>, then connect to files in it
+        without uploading them. <code>delta://lake/sales</code> reads Delta Lake tables, optionally with parent folders as schemas.{" "}
+        <code>duckdb://files/orders.xlsx</code> reads anything DuckDB understands: Parquet, CSV and JSON, including <code>*</code> patterns
+        and compressed files, Excel, Avro, SQLite and DuckDB databases, and spatial formats.
+      </p>
+
+      <h2>Uploaded files</h2>
       <p>
         Upload a file and query it like a read-only table, including joins against live databases. Supported formats are CSV, TSV, JSON,
-        NDJSON, Parquet, XLSX (each sheet becomes a table) and Avro. File connections need <code>LIZARD_STORAGE_URL</code>; see{" "}
-        <Link href="/docs/integrations/file-storage">File storage</Link> for setup and details.
+        NDJSON, Parquet, XLSX (each sheet becomes a table) and Avro. Uploads need <code>LIZARD_STORAGE_URL</code>; see{" "}
+        <Link href="/docs/integrations/file-storage">File uploads</Link> for setup and details.
       </p>
 
       <h2>Virtual relationships</h2>

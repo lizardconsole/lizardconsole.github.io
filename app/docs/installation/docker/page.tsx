@@ -55,7 +55,7 @@ export default function DockerPage() {
   -p ${APP_PORT}:${APP_PORT} \\
   --env-file .env \\
   -e LIZARD_METADATA_URL='postgres://lizard:…@db.internal:5432/lizard' \\
-  -e COOKIE_SECURE=true \\
+  -e LIZARD_COOKIE_SECURE=true \\
   -v lizard_data:/app/data \\
   ${DOCKER_IMAGE}`}</Code>
 
@@ -73,8 +73,8 @@ export default function DockerPage() {
       <h2>Bootstrapping an admin</h2>
       <p>
         By default the first visitor creates the admin. For unattended installs, set <code>LIZARD_ADMIN_PASSWORD</code> (and optionally{" "}
-        <code>LIZARD_ADMIN_EMAIL</code>, default <code>admin@lizard.local</code>). The account is created or reset on every start while the
-        variable is set.
+        <code>LIZARD_ADMIN_EMAIL</code>, in lowercase, default <code>admin@lizard.local</code>). The account is created or reset on every
+        start while the variable is set.
       </p>
 
       <h2>Production checklist</h2>
@@ -83,7 +83,7 @@ export default function DockerPage() {
           Persist <code>/app/data</code>, or move metadata to Postgres and uploads to S3.
         </li>
         <li>
-          Serve over HTTPS and set <code>COOKIE_SECURE=true</code>.
+          Serve over HTTPS and set <code>LIZARD_COOKIE_SECURE=true</code>.
         </li>
         <li>
           Behind a proxy, forward <code>X-Forwarded-Proto</code> and <code>X-Forwarded-Host</code>, or set <code>LIZARD_PUBLIC_URL</code>.

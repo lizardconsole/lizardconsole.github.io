@@ -33,7 +33,7 @@ const postgresCompose = `services:
       LIZARD_METADATA_URL: postgres://lizard:{{METADATA_PASSWORD}}@metadata:5432/lizard
       LIZARD_CACHE_URL: redis://cache:6379
       LIZARD_DUCKDB_URL: file:///app/data/duckdb
-      COOKIE_SECURE: "true"
+      LIZARD_COOKIE_SECURE: "true"
     volumes:
       - lizard_data:/app/data
     depends_on:
@@ -105,7 +105,7 @@ export default function DockerComposePage() {
         </li>
         <li>
           <strong>Redis</strong> shares query and catalog caches, live updates, export downloads and per-connection query limits across
-          instances.
+          instances, and tells every instance to close its pools when a connection is edited or deleted.
         </li>
         <li>
           <strong>
@@ -117,7 +117,7 @@ export default function DockerComposePage() {
       <p>
         To scale out, run more <code>lizard</code> replicas against the same <code>metadata</code> and <code>cache</code> services. Move
         uploaded files to S3 with <code>LIZARD_STORAGE_URL</code> so every replica sees them; see{" "}
-        <Link href="/docs/integrations/file-storage">File storage</Link>.
+        <Link href="/docs/integrations/file-storage">File uploads</Link>.
       </p>
 
       <h2>Using a DuckDB server</h2>

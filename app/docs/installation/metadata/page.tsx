@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Prose } from "@/components/prose";
 import { Code } from "@/components/code";
 
@@ -76,7 +77,7 @@ export default function MetadataPage() {
 
       <h2>Postgres</h2>
       <Code>{`LIZARD_METADATA_URL=postgres://lizard:…@db.internal:5432/lizard
-LIZARD_METADATA_POOL_MAX=10`}</Code>
+LIZARD_METADATA_POOL_MAX_SIZE=10`}</Code>
       <ul>
         <li>
           <code>postgresql://</code> works too, and <code>?sslmode=</code> is honoured.
@@ -90,7 +91,16 @@ LIZARD_METADATA_POOL_MAX=10`}</Code>
           is seen by all.
         </li>
         <li>
-          <code>LIZARD_METADATA_POOL_MAX</code> caps connections per instance (default 10).
+          Each instance also re-reads its cached metadata (connections, overrides, tags) after{" "}
+          <code>LIZARD_METADATA_CACHE_TTL_SECONDS</code> (default 3600), so a missed notification, or a change made directly in the
+          database, is picked up within that time. A restart picks it up at once.
+        </li>
+        <li>
+          When you run several instances, pair it with a Redis <code>LIZARD_CACHE_URL</code>: Redis tells every instance to close its pools
+          when a connection is edited or deleted. See <Link href="/docs/integrations/cache">Cache</Link>.
+        </li>
+        <li>
+          <code>LIZARD_METADATA_POOL_MAX_SIZE</code> caps connections per instance (default 10).
         </li>
       </ul>
 

@@ -41,6 +41,14 @@ jobs:
           git commit -am "Format with Prettier"
           git push
       - run: npm run build
+      - name: Package agent skills
+        working-directory: plugins/lizard/skills
+        run: |
+          mkdir -p ../../../out/skills
+          for skill in */; do
+            zip -qr "../../../out/skills/${skill%/}.zip" "$skill"
+          done
+          ls -l ../../../out/skills
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -6,13 +6,14 @@ import { AiAssist } from "@/components/ai-assist";
 import { HowItWorks } from "@/components/how-it-works";
 import { Screenshots } from "@/components/screenshots";
 import { VirtualRelationships } from "@/components/virtual-relationships";
-import { FileConnections } from "@/components/file-connections";
+import { StorageSection } from "@/components/storage-section";
 import { ConsoleToolkit } from "@/components/console-toolkit";
 import { Dashboards } from "@/components/dashboards";
 import { TimeHandling } from "@/components/time-handling";
 import { SecuritySection } from "@/components/security-section";
 import { AtScale } from "@/components/at-scale";
 import { ComparisonStrip } from "@/components/comparison-strip";
+import { Craft } from "@/components/craft";
 import { Quickstart } from "@/components/quickstart";
 import { CallToActionBand } from "@/components/call-to-action-band";
 import { Footer } from "@/components/footer";
@@ -54,13 +55,14 @@ export default function Home() {
           <Screenshots />
         </GalleryProvider>
         <VirtualRelationships />
-        <FileConnections />
+        <StorageSection />
         <ConsoleToolkit />
         <Dashboards />
         <TimeHandling />
         <AtScale />
         <SecuritySection />
         <ComparisonStrip />
+        <Craft />
         <Quickstart />
         <CallToActionBand />
       </main>

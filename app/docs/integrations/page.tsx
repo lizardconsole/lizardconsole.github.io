@@ -11,7 +11,7 @@ const groups = [
   {
     href: "/docs/integrations/databases",
     title: "Databases",
-    items: "PostgreSQL, MySQL and MongoDB, side by side"
+    items: "PostgreSQL, MySQL, MongoDB and Delta Lake, side by side"
   },
   {
     href: "/docs/integrations/llm",
@@ -24,8 +24,13 @@ const groups = [
     items: "Microsoft Entra ID, Okta, Keycloak and any OpenID Connect provider"
   },
   {
+    href: "/docs/integrations/storage",
+    title: "Storage and Delta Lake",
+    items: "Query Delta Lake tables, Parquet, CSV, Excel, SQLite and DuckDB files in place on S3, GCS, Azure or a local folder"
+  },
+  {
     href: "/docs/integrations/file-storage",
-    title: "File storage",
+    title: "File uploads",
     items: "Upload CSV, JSON, Parquet, XLSX or Avro and query them like tables. Local disk, S3 or MinIO."
   },
   {

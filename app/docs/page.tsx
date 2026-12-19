@@ -59,6 +59,9 @@ export default function DocsIndexPage() {
           <Link href="/docs/quickstart">Quickstart</Link> — run Lizard locally or in Docker in a few minutes.
         </li>
         <li>
+          <Link href="/docs/configuration">Configuration</Link> — every environment variable, with its default.
+        </li>
+        <li>
           <Link href="/docs/architecture">Architecture</Link> — how the console, the guard, and federation fit together.
         </li>
         <li>

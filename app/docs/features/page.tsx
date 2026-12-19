@@ -23,6 +23,11 @@ export default function FeaturesPage() {
           <strong>Postgres, MySQL, and MongoDB</strong> side by side in one console, mixed freely across services.
         </li>
         <li>
+          <strong>Delta Lake and files in place</strong> — register S3, Google Cloud Storage, Azure Blob or a local folder once, then query
+          Delta tables, Parquet, CSV, Excel, SQLite and DuckDB files without uploading them. See{" "}
+          <Link href="/docs/integrations/storage">Storage</Link>.
+        </li>
+        <li>
           <strong>Two roles per connection</strong> — a read role and a write role, with separate credentials. Analytics, AI, and charts
           only ever get the read one.
         </li>
@@ -66,7 +71,8 @@ export default function FeaturesPage() {
           (tables with images), calendar (date and time columns) and tree (a self-referencing <code>parent_id</code>).
         </li>
         <li>
-          <strong>Saved views</strong> bundle filters, sort, visible columns and view type under a name you can share.
+          <strong>Saved filters</strong> bundle filters, sort, search, visible columns and view type under a name you can share. Each one
+          keeps its own state, so opening it never disturbs the filters you were using.
         </li>
         <li>
           <strong>Bulk actions</strong>: select rows to edit or delete them together, or duplicate a row as the start of a new one.
@@ -77,6 +83,10 @@ export default function FeaturesPage() {
         </li>
         <li>
           <strong>Comments on records</strong>, stored in Lizard, on any row in any database.
+        </li>
+        <li>
+          <strong>Record history</strong>: every create, update and delete is kept as a revision with who made it and when, so you can see
+          how a row changed. The last 10 revisions per row are kept by default (<code>LIZARD_HISTORY_MAX_REVISIONS</code>).
         </li>
         <li>
           <strong>Import CSV, JSON or NDJSON</strong> into a table, written through the same single-database write path as every other edit.
@@ -224,7 +234,7 @@ export default function FeaturesPage() {
           <strong>Connection doctor</strong> reads a connection&apos;s schema, finds joins the schema implies but never declared, and
           suggests readable labels for cryptic table names. Applying the findings saves virtual relationships and labels in Lizard&apos;s
           metadata; your database is untouched. Each suggested join is test-queried before it&apos;s offered; a check that runs longer than{" "}
-          <code>LIZARD_LLM_DOCTOR_PROBE_TIMEOUT_MS</code> (15 seconds by default, 30 at most) is marked unchecked rather than holding up the
+          <code>LIZARD_LLM_DOCTOR_PROBE_TIMEOUT</code> (15 seconds by default, 30 at most) is marked unchecked rather than holding up the
           rest, so one un-indexed collection can&apos;t stall the doctor.
         </li>
         <li>
@@ -356,6 +366,26 @@ export default function FeaturesPage() {
         </tbody>
       </table>
 
+      <h2>Your workspace is remembered</h2>
+      <p>
+        Lizard saves how you work to its own metadata database as you go, not to the browser, so it follows you to any device and is still
+        there months or years later.
+      </p>
+      <ul>
+        <li>
+          <strong>Layout</strong>: whether the sidebar is open, the connection you were last in, pinned dashboards and views, and which
+          sections are expanded.
+        </li>
+        <li>
+          <strong>Tables</strong>: column widths, hidden columns, the view type, kanban grouping and the calendar&apos;s date field, per
+          table and per person.
+        </li>
+        <li>
+          <strong>Work in progress</strong>: SQL or search mode in Explore, AI scope per connection, and dashboard library filters. Filters,
+          sort and dashboard variables live in the URL, so a link reopens the exact same view.
+        </li>
+      </ul>
+
       <h2>Backup and restore</h2>
       <p>
         Admins can download Lizard&apos;s own state from Settings → Backup as a single compressed file: every metadata table, including
@@ -367,6 +397,11 @@ export default function FeaturesPage() {
         <code>LIZARD_ENCRYPTION_KEY</code>. A separate cleanup page resets selected preferences and views without affecting connections or
         data.
       </p>
+      <p>
+        Backup is off by default, because a backup holds password hashes and encrypted credentials. Turn it on by adding it to the list of
+        optional features: <code>LIZARD_FEATURES=import,export,backup</code>. Leaving out <code>import</code> or <code>export</code> turns
+        those off, and <code>none</code> turns all three off.
+      </p>
 
       <h2>Access control and audit</h2>
       <ul>
@@ -376,8 +411,10 @@ export default function FeaturesPage() {
           or write. A team has its own managers, who can staff its roster and adjust its grants without needing admin rights.
         </li>
         <li>
-          <strong>Dashboard sharing is one exclusive choice</strong> — private, specific teams, or everyone signed in — instead of two
-          settings that could disagree with each other.
+          <strong>Dashboard sharing is one exclusive choice</strong> — private, specific teams (the default: all of the creator&apos;s
+          teams), or everyone signed in. Everyone who can see a dashboard sees every panel, whatever connections they can read; panels run
+          on the server from their saved query. The owner, admins and managers of the dashboard&apos;s teams can edit it, changing a
+          panel&apos;s query still needs access to its connections, and admins can hand a dashboard to a new owner.
         </li>
         <li>An audit log of every query and every write, with tiered, configurable retention.</li>
         <li>

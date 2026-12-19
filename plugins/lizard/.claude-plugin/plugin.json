@@ -1,0 +1,10 @@
+{
+  "name": "lizard",
+  "description": "Agent skills for Lizard Console: deploy and configure it, build dashboards as import-ready JSON, and model relationships across your database fleet.",
+  "version": "1.0.0",
+  "author": { "name": "Lizard Console" },
+  "homepage": "https://lizardconsole.github.io/docs/agent-skills",
+  "repository": "https://github.com/lizardconsole/lizardconsole.github.io",
+  "license": "Apache-2.0",
+  "keywords": ["lizard", "database", "dashboards", "duckdb", "delta-lake", "postgres", "mysql", "mongodb"]
+}

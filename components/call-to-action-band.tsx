@@ -11,8 +11,8 @@ export function CallToActionBand() {
             Give your team a real view of its data
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-base sm:text-[17px] leading-7 text-text-secondary">
-            Inspect, edit, relate and query every Postgres, MySQL and MongoDB database you run, on your own infrastructure. Open source
-            under the {LICENSE_NAME} licence.
+            Inspect, edit, relate and query every Postgres, MySQL, MongoDB and Delta Lake source you run, on your own infrastructure. Made
+            with care for the people who keep the data running, and open source under the {LICENSE_NAME} licence.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a href="/docs/quickstart" className="btn btn-primary w-full sm:w-auto">

@@ -17,6 +17,7 @@ const columns = [
     links: [
       { label: "Introduction", href: "/docs" },
       { label: "Architecture", href: "/docs/architecture" },
+      { label: "Agent skills", href: "/docs/agent-skills" },
       { label: "Integrations", href: "/docs/integrations" },
       { label: "FAQ", href: "/docs/faq" }
     ]
@@ -27,7 +28,8 @@ const columns = [
       { label: "Databases", href: "/docs/integrations/databases" },
       { label: "LLM providers", href: "/docs/integrations/llm" },
       { label: "Single sign-on", href: "/docs/integrations/sso" },
-      { label: "File storage", href: "/docs/integrations/file-storage" }
+      { label: "Storage and Delta Lake", href: "/docs/integrations/storage" },
+      { label: "File uploads", href: "/docs/integrations/file-storage" }
     ]
   }
 ];

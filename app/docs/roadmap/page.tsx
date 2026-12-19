@@ -26,7 +26,8 @@ export default function RoadmapPage() {
         <li>Auto-generated, schema-derived CRUD UI with filters, search, and record editing.</li>
         <li>
           Five view types per table (table, kanban, gallery, calendar, tree), saved and shareable views, bulk edit and delete, row
-          duplication, many-to-many links from junction tables, comments on records, CSV/JSON/NDJSON import, and ⌘K search.
+          duplication, many-to-many links from junction tables, comments on records, per-record revision history, CSV/JSON/NDJSON import,
+          and ⌘K search.
         </li>
         <li>
           Table and database sizes on the browse page, sorting by name, size or rows, and a keys &amp; indexes page per table that shows
@@ -89,7 +90,7 @@ export default function RoadmapPage() {
         </li>
         <li>Inline cell editing in the grid, and client-side constraint validation before a save.</li>
         <li>Richer filter operators: regex, array contains and overlap, range overlap, jsonb containment.</li>
-        <li>Per-view auto-refresh, and per-record change history from the audit log.</li>
+        <li>Per-view auto-refresh.</li>
       </ul>
 
       <h2>On the roadmap</h2>

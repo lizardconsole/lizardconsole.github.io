@@ -11,7 +11,7 @@ const viewTypes = [
 
 const tools = [
   {
-    title: "Saved views",
+    title: "Saved filters",
     desc: "Name a combination of filters, sort, visible columns and view type, and share it with your team."
   },
   {

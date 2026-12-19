@@ -8,7 +8,7 @@ import { GridGlow } from "./grid-glow";
 
 const HERO_SHOT = "/screenshots/federated-orders-customers.png";
 
-const engines = ["PostgreSQL", "MySQL", "MongoDB", "CSV · Parquet · XLSX", `Joins on ${DUCKDB}`];
+const engines = ["PostgreSQL", "MySQL", "MongoDB", "Delta Lake · Iceberg · Parquet", `Joins on ${DUCKDB}`];
 
 export function Hero() {
   const gallery = useGallery();

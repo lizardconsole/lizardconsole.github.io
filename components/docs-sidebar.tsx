@@ -9,7 +9,8 @@ export const DOCS_NAV = [
     links: [
       { href: "/docs", label: "Introduction" },
       { href: "/docs/quickstart", label: "Quickstart" },
-      { href: "/docs/features", label: "Features" }
+      { href: "/docs/features", label: "Features" },
+      { href: "/docs/agent-skills", label: "Agent skills" }
     ]
   },
   {
@@ -28,13 +29,15 @@ export const DOCS_NAV = [
       { href: "/docs/integrations/databases", label: "Databases" },
       { href: "/docs/integrations/llm", label: "LLM providers" },
       { href: "/docs/integrations/sso", label: "Single sign-on" },
-      { href: "/docs/integrations/file-storage", label: "File storage" },
+      { href: "/docs/integrations/storage", label: "Storage and Delta Lake" },
+      { href: "/docs/integrations/file-storage", label: "File uploads" },
       { href: "/docs/integrations/cache", label: "Cache" }
     ]
   },
   {
     title: "Reference",
     links: [
+      { href: "/docs/configuration", label: "Configuration" },
       { href: "/docs/architecture", label: "Architecture" },
       { href: "/docs/security", label: "Security model" },
       { href: "/docs/roadmap", label: "Roadmap" },

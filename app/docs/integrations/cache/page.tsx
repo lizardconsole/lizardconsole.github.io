@@ -13,7 +13,7 @@ export default function CachePage() {
       <h1>Cache</h1>
       <p>
         Lizard keeps three kinds of state with three lifetimes. The <Link href="/docs/installation/metadata">metadata database</Link> is the
-        source of truth. <Link href="/docs/integrations/file-storage">File storage</Link> holds uploads and is durable. The cache is
+        source of truth. <Link href="/docs/integrations/file-storage">File upload storage</Link> holds uploads and is durable. The cache is
         disposable and may be wiped at any time: every value in it can be recomputed.
       </p>
 
@@ -79,7 +79,8 @@ export default function CachePage() {
           <strong>Postgres</strong> for metadata (<code>LIZARD_METADATA_URL</code>).
         </li>
         <li>
-          <strong>Redis</strong> for cache, events and query limits (<code>LIZARD_CACHE_URL</code>).
+          <strong>Redis</strong> for cache, events and query limits (<code>LIZARD_CACHE_URL</code>). Without it, an instance keeps using a
+          connection&apos;s old host and credentials after someone edits it on another instance, until it restarts.
         </li>
         <li>
           <strong>S3 or MinIO</strong> for uploaded files (<code>LIZARD_STORAGE_URL</code>).

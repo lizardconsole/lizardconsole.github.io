@@ -5,7 +5,7 @@ import { Code } from "@/components/code";
 import { DOCKER_IMAGE, APP_PORT } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "File storage",
+  title: "File uploads",
   description:
     "Set LIZARD_STORAGE_URL to upload CSV, JSON, Parquet, XLSX and Avro files and query them like tables, joined against your live databases."
 };
@@ -51,7 +51,7 @@ GROUP BY 1, 2`;
 export default function FileStoragePage() {
   return (
     <Prose>
-      <h1>File storage</h1>
+      <h1>File uploads</h1>
       <p>
         <code>LIZARD_STORAGE_URL</code> turns on <strong>file connections</strong>: upload a spreadsheet, an export or a data dump, and
         Lizard serves it like any other table. You can browse it, filter it, ask questions about it in plain English, chart it, put it on a
@@ -163,7 +163,11 @@ export default function FileStoragePage() {
           </tr>
         </tbody>
       </table>
-      <p>There is no upload size limit.</p>
+      <p>
+        There is no upload size limit. For files of several gigabytes, or files that change often, put them in a{" "}
+        <Link href="/docs/integrations/storage">storage</Link> instead and connect with <code>duckdb://</code>: nothing goes through the
+        browser, and Lizard picks up new versions by itself.
+      </p>
 
       <h2>How a file becomes a table</h2>
       <ul>
@@ -172,8 +176,9 @@ export default function FileStoragePage() {
           original filename, and its name, used in SQL, to the snake_cased filename.
         </li>
         <li>
-          <strong>Header row.</strong> For CSV, TSV and XLSX, the form has a “First row contains column names” option, on by default. Lizard
-          passes it to DuckDB explicitly rather than relying on auto-detection, which gets all-text sheets wrong.
+          <strong>Column names row.</strong> For CSV, TSV and XLSX, the form asks which row holds the column names: <code>1</code> by
+          default, a later row to skip a title or description line above it, or <code>0</code> for none. Lizard passes it to DuckDB
+          explicitly rather than relying on auto-detection, which gets all-text sheets wrong.
         </li>
         <li>
           <strong>Column types.</strong> Excel columns load as text. Set a column’s widget to number or date and Lizard casts it, so
