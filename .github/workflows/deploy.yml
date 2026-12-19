@@ -47,6 +47,7 @@ jobs:
           mkdir -p ../../../out/skills
           for skill in */; do
             zip -qr "../../../out/skills/${skill%/}.zip" "$skill"
+            cp -R "${skill%/}" ../../../out/skills/
           done
           ls -l ../../../out/skills
       - uses: actions/configure-pages@v6

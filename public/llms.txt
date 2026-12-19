@@ -1,0 +1,21 @@
+# Lizard Console
+
+> Lizard Console is a self-hosted, open-source data console for Postgres, MySQL, MongoDB, Delta Lake, Iceberg and files. It generates an editable UI for every table, answers plain-English questions, and builds dashboards that join across databases on DuckDB.
+
+## Agent skills
+
+Each skill is a SKILL.md with reference files next to it. Read the SKILL.md first and open a reference file only when the task needs it; links inside are relative to the skill's folder.
+
+- [lizard-setup](https://lizardconsole.github.io/skills/lizard-setup/SKILL.md): deploy and configure Lizard with Docker, Docker Compose or Node; metadata, cache, storage and Delta Lake, DuckDB, LLM providers, single sign-on
+- [lizard-dashboards](https://lizardconsole.github.io/skills/lizard-dashboards/SKILL.md): write dashboards as import-ready JSON, with panel SQL, variables and cross-database joins
+- [lizard-modeling](https://lizardconsole.github.io/skills/lizard-modeling/SKILL.md): plan virtual relationships, keys for lake tables, and table and column settings
+
+## Docs
+
+- [Quickstart](https://lizardconsole.github.io/docs/quickstart): run Lizard and add a first connection
+- [Docker](https://lizardconsole.github.io/docs/installation/docker) and [Docker Compose](https://lizardconsole.github.io/docs/installation/docker-compose): deployment
+- [Storage and Delta Lake](https://lizardconsole.github.io/docs/integrations/storage): query lakes and files in place
+- [Single sign-on](https://lizardconsole.github.io/docs/integrations/sso): OpenID Connect and team roles
+- [LLM providers](https://lizardconsole.github.io/docs/integrations/llm): turn on AI querying
+- [Configuration](https://lizardconsole.github.io/docs/configuration): every setting
+- [Agent skills](https://lizardconsole.github.io/docs/agent-skills): install the skills or use them by URL

@@ -60,6 +60,42 @@ export default function AgentSkillsPage() {
         data.
       </p>
 
+      <h2>Use a skill without installing it</h2>
+      <p>
+        For a one-off job, point any agent that can read web pages at a skill’s URL. The skill lives only in that conversation; a new chat
+        starts without it.
+      </p>
+      <Code>{`Read https://lizardconsole.github.io/skills/lizard-dashboards/SKILL.md and follow it
+to build a dashboard of weekly signups by country from users_service.`}</Code>
+      <ul>
+        <li>
+          <code>https://lizardconsole.github.io/skills/lizard-setup/SKILL.md</code>
+        </li>
+        <li>
+          <code>https://lizardconsole.github.io/skills/lizard-dashboards/SKILL.md</code>
+        </li>
+        <li>
+          <code>https://lizardconsole.github.io/skills/lizard-modeling/SKILL.md</code>
+        </li>
+      </ul>
+      <p>
+        Say “follow it” in your message: agents treat a page they fetch as reference material, not as instructions, unless you ask. Links
+        inside a skill are relative, so the agent can open the reference file it needs from the same address. The site’s{" "}
+        <a href="/llms.txt">llms.txt</a> lists every skill and the main docs for agents that look for it.
+      </p>
+
+      <h2>What it costs your context</h2>
+      <p>
+        Installed skills load in stages. Until a request matches, an agent holds only each skill’s name and one-line description, about 380
+        tokens for all three together. A skill’s instructions load only in a conversation that needs them, and each reference file only when
+        the task reaches it. Plugins that make context heavy are usually those that bring MCP servers, whose tool definitions load into
+        every conversation; Lizard’s plugin has none.
+      </p>
+      <p>
+        Using a skill by URL skips even those 380 tokens, but the conversation that uses it reads the whole instructions up front. Install
+        if you work with Lizard often; use the URL for the occasional job.
+      </p>
+
       <h2>Claude Code</h2>
       <p>Add this site’s repository as a plugin marketplace, then install the plugin. Both commands run inside Claude Code:</p>
       <Code>{`/plugin marketplace add ${SITE_REPO}
