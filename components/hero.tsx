@@ -39,8 +39,8 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-[17px] sm:text-lg leading-7 sm:leading-8 text-text-secondary text-pretty">
-            Point Lizard at your Postgres, MySQL and MongoDB fleet. Get an editable UI for every table, plain-English queries, and
-            dashboards that join across services. No config, and no tables added to your databases.
+            Point Lizard at your Postgres, MySQL and MongoDB fleet and your Delta Lake. Get an editable UI for every table, plain-English
+            queries, and dashboards that join across services. No config, and no tables added to your databases.
           </p>
 
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">

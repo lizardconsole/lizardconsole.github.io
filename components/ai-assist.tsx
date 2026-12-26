@@ -1,4 +1,5 @@
-import { Check, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, FileCode2, Sparkles } from "lucide-react";
 import { SectionHeader } from "./section-header";
 
 const doctorFindings = [
@@ -108,6 +109,28 @@ export function AiAssist() {
             </div>
           ))}
         </div>
+
+        <Link
+          href="/docs/agent-skills#from-ddl-to-dashboard-in-minutes"
+          className="card group mt-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex items-start gap-4">
+            <span className="icon-tile">
+              <FileCode2 className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="text-[15px] font-semibold tracking-[-0.01em] text-text-primary">From DDL to a complex dashboard in minutes</p>
+              <p className="mt-1 text-sm leading-6 text-text-secondary">
+                Give any AI agent Lizard’s skills and your schema DDL. It returns a ready-to-import dashboard with stats, trends, filters on
+                every indexed column and joins across services.
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-text-primary">
+            Agent skills
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
       </div>
     </section>
   );

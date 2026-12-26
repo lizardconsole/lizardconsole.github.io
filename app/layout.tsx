@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: "Lizard Console — one console for every database you run",
     template: "%s · Lizard Console"
   },
-  description: `Point Lizard Console at one or many Postgres, MySQL, and MongoDB databases and get an auto-generated CRUD UI, natural-language querying, and prompt-driven charts across the fleet, with cross-database joins powered by ${DUCKDB} — 100% self-hosted, zero schema pollution.`,
+  description: `Point Lizard Console at your Postgres, MySQL and MongoDB databases and your Delta Lake, and get an auto-generated CRUD UI, natural-language querying, and prompt-driven charts across the fleet, with cross-database joins powered by ${DUCKDB} — 100% self-hosted, zero schema pollution.`,
   applicationName: "Lizard Console",
   keywords: [
     "Lizard Console",
@@ -30,7 +30,22 @@ export const metadata: Metadata = {
     DUCKDB,
     "DuckDB federated query",
     "cross-database SQL",
-    "query CSV and Parquet with SQL"
+    "query CSV and Parquet with SQL",
+    "Delta Lake",
+    "Delta Lake UI",
+    "Delta Lake browser",
+    "Delta Lake dashboard",
+    "query Delta Lake with SQL",
+    "Delta Lake on S3",
+    "DuckDB Delta Lake",
+    "Apache Iceberg",
+    "lakehouse console",
+    "query Excel with SQL",
+    "XLSX dashboard",
+    "query files in S3",
+    "Google Cloud Storage",
+    "Azure Blob Storage",
+    "Parquet viewer"
   ],
   authors: [{ name: "Lizard Console", url: "https://github.com/lizardconsole/lizard" }],
   openGraph: {
@@ -39,7 +54,7 @@ export const metadata: Metadata = {
     siteName: "Lizard Console",
     title: "Lizard Console — one console for every database you run",
     description:
-      "Auto-generated CRUD UI, natural-language querying, and prompt-driven charts across your Postgres, MySQL, and MongoDB fleet. 100% self-hosted."
+      "Auto-generated CRUD UI, natural-language querying, and dashboards across your Postgres, MySQL and MongoDB fleet and your Delta Lake. 100% self-hosted."
   },
   verification: {
     google: "v-4ogWRbsHeReZuqSLqwLtFWgIMoKNGUMmsiBlCvl-Q"
@@ -48,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Lizard Console — one console for every database you run",
     description:
-      "Auto-generated CRUD UI, natural-language querying, and prompt-driven charts across your Postgres, MySQL, and MongoDB fleet. 100% self-hosted."
+      "Auto-generated CRUD UI, natural-language querying, and dashboards across your Postgres, MySQL and MongoDB fleet and your Delta Lake. 100% self-hosted."
   }
 };
 

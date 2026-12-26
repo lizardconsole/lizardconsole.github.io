@@ -9,6 +9,7 @@ import { Logo } from "./logo";
 
 const navLinks = [
   { label: "Features", href: "/#features" },
+  { label: "Delta Lake", href: "/#storage" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "Security", href: "/#security" },
   { label: "Compare", href: "/#comparison" },

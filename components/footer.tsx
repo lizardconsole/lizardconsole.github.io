@@ -18,6 +18,7 @@ const columns = [
       { label: "Introduction", href: "/docs" },
       { label: "Architecture", href: "/docs/architecture" },
       { label: "Agent skills", href: "/docs/agent-skills" },
+      { label: "Credits", href: "/docs/credits" },
       { label: "Integrations", href: "/docs/integrations" },
       { label: "FAQ", href: "/docs/faq" }
     ]
@@ -66,7 +67,11 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col-reverse gap-4 border-t border-border-primary pt-6 text-[13px] text-text-muted sm:flex-row sm:items-center sm:justify-between">
           <span>
-            &copy; {new Date().getFullYear()} Lizard Console. Released under the {LICENSE_NAME} licence.
+            &copy; {new Date().getFullYear()} Lizard Console. Released under the {LICENSE_NAME} licence. Built on{" "}
+            <Link href="/docs/credits" className="hover:text-text-primary transition-colors">
+              DuckDB and LiquidJS
+            </Link>
+            .
           </span>
           <div className="flex gap-5">
             <a href={LICENSE_URL} target="_blank" rel="noreferrer" className="hover:text-text-primary transition-colors">

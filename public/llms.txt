@@ -7,7 +7,7 @@
 Each skill is a SKILL.md with reference files next to it. Read the SKILL.md first and open a reference file only when the task needs it; links inside are relative to the skill's folder.
 
 - [lizard-setup](https://lizardconsole.github.io/skills/lizard-setup/SKILL.md): deploy and configure Lizard with Docker, Docker Compose or Node; metadata, cache, storage and Delta Lake, DuckDB, LLM providers, single sign-on
-- [lizard-dashboards](https://lizardconsole.github.io/skills/lizard-dashboards/SKILL.md): write dashboards as import-ready JSON, with panel SQL, variables and cross-database joins
+- [lizard-dashboards](https://lizardconsole.github.io/skills/lizard-dashboards/SKILL.md): write dashboards as import-ready JSON, with panel SQL, variables and cross-database joins. Give it the schema DDL to build a complex dashboard in minutes
 - [lizard-modeling](https://lizardconsole.github.io/skills/lizard-modeling/SKILL.md): plan virtual relationships, keys for lake tables, and table and column settings
 
 ## Docs

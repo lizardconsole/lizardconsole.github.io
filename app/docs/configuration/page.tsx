@@ -105,7 +105,25 @@ const GROUPS: SettingGroup[] = [
       { name: "LIZARD_SINGLE_QUERY_CONCURRENCY_PER_CONNECTION", value: "8", about: "Queries run at once against one connection." },
       { name: "LIZARD_DATABASE_ACQUIRE_TIMEOUT", value: "7000", about: "Longest a query waits for a free database connection." },
       { name: "LIZARD_DATABASE_CANCEL_TIMEOUT", value: "2000", about: "Longest a cancel request may take." },
-      { name: "LIZARD_POOL_IDLE_TTL", value: "600000", about: "An unused connection pool closes after this long." },
+      { name: "LIZARD_POOL_IDLE_TTL", value: "1800000", about: "A connection's pool, or its DuckDB, closes after going unused this long." },
+      { name: "LIZARD_POOL_MIN_SIZE", value: "1", about: "Sockets each pool keeps open while idle, so the next query skips connecting." },
+      {
+        name: "LIZARD_POOL_READ_MAX_SIZE",
+        value: "12",
+        about: "Most read sockets one connection opens per Lizard process. Must exceed the per-connection query concurrency."
+      },
+      { name: "LIZARD_POOL_WRITE_MAX_SIZE", value: "5", about: "Most write sockets one connection opens per Lizard process." },
+      {
+        name: "LIZARD_DUCKDB_MEMORY_LIMIT",
+        value: "2GB",
+        about: "Memory cap for each embedded DuckDB, in any size DuckDB accepts (512MB, 4G, 2GiB, 80%); larger work spills to disk."
+      },
+      { name: "LIZARD_DUCKDB_THREADS", value: "4", about: "Threads for each embedded DuckDB." },
+      {
+        name: "LIZARD_DUCKDB_MAX_INSTANCES",
+        value: "50",
+        about: "Most file, storage or MongoDB-SQL DuckDBs kept open; the least recently used closes first."
+      },
       { name: "LIZARD_POSTGRES_READ_STATEMENT_TIMEOUT", value: "30000", about: "Postgres statement_timeout for reads." },
       { name: "LIZARD_POSTGRES_WRITE_STATEMENT_TIMEOUT", value: "15000", about: "Postgres statement_timeout for writes." },
       { name: "LIZARD_POSTGRES_IDLE_IN_TRANSACTION_TIMEOUT", value: "15000", about: "Postgres idle_in_transaction_session_timeout." },

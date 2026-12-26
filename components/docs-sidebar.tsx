@@ -23,6 +23,15 @@ export const DOCS_NAV = [
     ]
   },
   {
+    title: "Dashboards",
+    links: [
+      { href: "/docs/dashboards", label: "Overview" },
+      { href: "/docs/dashboards/variables", label: "Variables and filters" },
+      { href: "/docs/dashboards/templates", label: "Query templates" },
+      { href: "/docs/dashboards/permissions", label: "Permissions" }
+    ]
+  },
+  {
     title: "Integrations",
     links: [
       { href: "/docs/integrations", label: "Overview" },
@@ -42,7 +51,8 @@ export const DOCS_NAV = [
       { href: "/docs/security", label: "Security model" },
       { href: "/docs/roadmap", label: "Roadmap" },
       { href: "/docs/faq", label: "FAQ" },
-      { href: "/docs/license", label: "Licence" }
+      { href: "/docs/license", label: "Licence" },
+      { href: "/docs/credits", label: "Credits" }
     ]
   }
 ];

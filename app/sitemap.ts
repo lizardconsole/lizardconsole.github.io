@@ -27,7 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs/security",
     "/docs/roadmap",
     "/docs/faq",
-    "/docs/license"
+    "/docs/license",
+    "/docs/dashboards",
+    "/docs/dashboards/variables",
+    "/docs/dashboards/templates",
+    "/docs/dashboards/permissions",
+    "/docs/credits"
   ];
 
   return routes.map((route) => ({

@@ -4,7 +4,7 @@ import { Prose } from "@/components/prose";
 import { Code } from "@/components/code";
 
 export const metadata: Metadata = {
-  title: "Storage",
+  title: "Storage and Delta Lake",
   description:
     "Register S3, Google Cloud Storage, Azure Blob or a local folder once, then query Delta Lake tables, Parquet, CSV, Excel, SQLite and DuckDB files in place."
 };

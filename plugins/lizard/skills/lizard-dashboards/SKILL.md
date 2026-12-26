@@ -5,52 +5,76 @@ description: Build Lizard Console dashboards as import-ready JSON from Postgres,
 
 # Lizard dashboards
 
-Output one JSON document for the user to paste into Lizard's **Dashboards → Import**; there is no API. The contract is [references/dashboard.schema.json](references/dashboard.schema.json) and a complete dashboard is in [references/example.md](references/example.md). Hand it over with the list of connection names it uses.
+Output one JSON document for **Dashboards → Import** (there is no API), plus the list of connection names it uses. Contract: [references/dashboard.schema.json](references/dashboard.schema.json). Full example: [references/example.md](references/example.md).
 
 ## Ask first
 
-- **Lizard connection names.** Panels name connections by the alias shown in Settings → Connections, not the database name or connection string, and import matches names exactly. If you only know the database name, assume Lizard's default (lowercase, other characters → `_`, max 40: `Orders-Service` → `orders_service`) and say so.
-- **Real table and column names.** Never invent them. A connection string is only for inspecting the schema; never put credentials in the dashboard.
+- **Lizard connection names**: the aliases in Settings → Connections, matched exactly on import; not database names or connection strings. If you only know the database name, assume Lizard's default (lowercase, other characters → `_`, max 40) and say so.
+- **Real table and column names.** Never invent them, and never put credentials in the dashboard.
 
 ## Queries
 
-| Panel reads                      | `target`    | `dialect`            | Query                               |
-| -------------------------------- | ----------- | -------------------- | ----------------------------------- |
-| One Postgres or MySQL connection | `single`    | `postgres` / `mysql` | SQL with names as in that database  |
-| One file or lake connection      | `single`    | `duckdb`             | DuckDB SQL, bare table names        |
-| One MongoDB connection           | `single`    | `mongo`              | A MongoDB shell query (below)       |
-| Several connections, any engines | `federated` | `duckdb`             | DuckDB SQL, every connection listed |
+| Panel reads                        | `target`    | `dialect`             |
+| ---------------------------------- | ----------- | --------------------- |
+| One Postgres or MySQL connection   | `single`    | `postgres` / `mysql`  |
+| One file, Excel or lake connection | `single`    | `duckdb`              |
+| One MongoDB connection             | `single`    | `mongo` (shell query) |
+| Several connections                | `federated` | `duckdb`              |
 
-- In federated SQL that reads **one** connection, bare names work: they resolve in its default schema (`public` for Postgres, the database for MySQL and MongoDB, `main` for files). With **several**, qualify every table: `conn.schema.table` (MySQL `conn.database.table`, MongoDB `conn.database.collection`).
-- SQL is one read-only `SELECT`, no comments. Results are capped, so aggregate in the query and alias computed columns: views refer to the result's column names.
-
-### MongoDB
-
-A single read-only shell query on one collection, as you'd write in `mongosh`. Use `countDocuments()` rather than `.count()`. `$out`, `$merge`, `$where`, `$function` and `$accumulator` are rejected. Shape output with `$group` and `$project` so fields have the names the view uses. For an optional filter, put the comma inside the block: `{ $match: { paid: true [[, status: { $in: [${statuses}] } ]] } }`.
+- Federated SQL reading one connection can use bare names; with several, qualify every table: `conn.schema.table` (MySQL `conn.database.table`, MongoDB `conn.database.collection`).
+- SQL is one read-only `SELECT`, no comments. Results are capped: aggregate in the query and alias computed columns, which views refer to.
+- File and lake tables are read-only; Excel columns arrive as text unless a widget was set in Lizard.
+- MongoDB: one read-only `mongosh`-style query on one collection; `countDocuments()`, not `.count()`; `$out`, `$merge`, `$where`, `$function`, `$accumulator` are rejected. Name output fields with `$project`.
 
 ```js
 db.orders.aggregate([
-  { $match: { created_at: { $gte: ISODate("${datetime.from}"), $lte: ISODate("${datetime.to}") } } },
+  { $match: { created_at: { $gte: ${_from}, $lte: ${_to} } [[, status: { $in: [${statuses | quote}] } ]] } },
   { $group: { _id: "$status", orders: { $sum: 1 } } },
   { $project: { _id: 0, status: "$_id", orders: 1 } }
 ]);
 ```
 
-## Variables
+## Variables (Liquid)
 
-`${name}` is replaced by the escaped value **without quotes**:
+Queries are [Liquid](https://liquidjs.com) templates with `${ … }` output. **Always use a filter**: bare `${status}` is pasted raw and open to SQL injection.
 
-| Type                                    | Write                             |
-| --------------------------------------- | --------------------------------- |
-| text, select, autocomplete, date bounds | `'${status}'`, `'${period.from}'` |
-| multiselect (items arrive quoted)       | `IN (${regions})`                 |
-| number                                  | `${top}`                          |
+| Need                                                 | Write                                 |
+| ---------------------------------------------------- | ------------------------------------- |
+| Value                                                | `${status \| quote}`                  |
+| List (multiselect)                                   | `IN (${regions \| quote})`            |
+| Number                                               | `${top \| int}`, `${price \| number}` |
+| Column or table name                                 | `${metric \| ident}`                  |
+| `LIKE` prefix search (no leading `%`, keeps indexes) | `${_q \| append: '%' \| quote}`       |
+| Regex                                                | `${term \| noRegex \| quote}`         |
+| Date string → timestamp                              | `${period_from \| timestamp}`         |
 
-In MongoDB queries use double quotes (`"${status}"`, `ISODate("${datetime.from}")`) and `{ $in: [${regions}] }` for multiselect. An empty variable becomes `NULL` (`null` in MongoDB), so wrap optional filters in `[[ … ]]`, which drops when its variable is empty: `[[ AND region IN (${regions}) ]]`. The built-in range: set `"showDatetime": true` and use `'${datetime.from}'` / `'${datetime.to}'`; `datetimeDefault` is `{ "from", "to" }` with `now`, `now-30d`, `now/d`, `now/y`, `now-1y/y` or ISO dates. `datetime` and `q` are reserved names.
+Filters work the same in MongoDB (JSON strings, field names).
 
-## Views and layout
+Built-ins (all `_` names are reserved): `_from`, `_to` and `_now` are dates that render as timestamp literals, so never quote them; `_interval` is `minute` … `year` for the range (`date_trunc(${_interval | quote}, ts)`); `_q` is autocomplete text. `_from`, `_to` and `_interval` need `"showDatetime": true`; `datetimeDefault` takes `now`, `now-30d`, `now/d`, `now/y`, `now-1y/y` or ISO dates.
 
-- `chart` with `chartType` `line`, `area`, `area-stacked`, `bar`, `bar-stacked`, `bar-horizontal`, `scatter`, `pie`, `donut`, `heatmap`, `gauge` or `stat`. `xField` is required except for `gauge` and `stat`; `pie`, `donut`, `heatmap`, `gauge` and `stat` take one `yFields` entry.
-- `table`, `kanban` (`groupBy`), `gallery`, and `record` for one-row results.
-- `linkTo` opens a record: `keyField` is the result column, `keyColumn` the target table's column.
-- 12-column grid: `x + w ≤ 12`, `h ≤ 200`. Typical sizes: stat 4×4, chart 6×8, table 12×10.
+Empty variables are undefined: put each optional filter in `[[ … ]]`, which drops when empty. Liquid tags (`{% if %}`, `{% case %}`) work. Avoid Liquid words (`empty`, `blank`, `nil`) as names.
+
+## Filters
+
+Add a filter for every **indexed column** and **enum or status column** the panels query, wired into each panel through `[[ … ]]`:
+
+- Enums and short lists: `select` or `multiselect`, with `static` options or `SELECT DISTINCT`.
+- Long lists (customers, products, ids): always `autocomplete`, never a full select. Its `sql` filters on `${_q | append: '%' | quote}` and returns `valueField` and `labelField`, up to `limit` (max 200). Panels use `[[ AND customer_id = ${customer | quote} ]]`.
+
+## Panels and views
+
+A panel has `title`, `connections`, `x`, `y`, `w`, `h` and `spec: { query: { target, dialect, sql }, view }`, plus optional `linkTo` (`keyField` result column → `keyColumn` target column) and `cacheSeconds` (0–3600). Top-level `rows` are headers `{ title, y }`; panels below a header belong to it.
+
+- `chart`, by `chartType`:
+  - `line`, `area`, `area-stacked`, `bar`, `bar-stacked`, `bar-horizontal`, `scatter`: `xField`, `yFields`, optional `seriesField`.
+  - `combo`: first `yFields` entry bars, the rest lines.
+  - `pie`, `donut`, `funnel`, `heatmap`: `xField` and one `yFields`.
+  - `treemap`: `xField`, one `yFields`, optional `seriesField` parent.
+  - `sankey`: `xField` source, `seriesField` target, optional one `yFields`.
+  - `gauge`, `stat`: one `yFields`, optional `thresholds { warn, crit, highIsBad }`.
+- `table`, `kanban` (`groupBy`), `gallery` (`fields`), `record` (one row), `document` (JSON).
+- `pivot`: `rowField`, optional `columnField` and `valueField`, `aggregate` (`sum`, `count`, `avg`, `min`, `max`).
+- `flow`: `sourceField` → `targetField`, optional `labelField`, `direction` `LR` or `TB`.
+- `html`: renders `field`.
+
+Grid: 12 columns, integers, `x + w ≤ 12`, `h ≤ 200`. Typical: stat 4×4, chart 6×8, table 12×10.

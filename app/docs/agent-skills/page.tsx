@@ -4,7 +4,8 @@ import { Code } from "@/components/code";
 
 export const metadata: Metadata = {
   title: "Agent skills",
-  description: "Install Lizard's agent skills in Claude Code, claude.ai or any agent that reads skills: setup, dashboards and modeling."
+  description:
+    "Turn your schema DDL into a complex Lizard dashboard in minutes with agent skills for Claude Code, claude.ai or any agent: setup, dashboards and modeling."
 };
 
 const SITE_REPO = "lizardconsole/lizardconsole.github.io";
@@ -59,6 +60,30 @@ export default function AgentSkillsPage() {
         Lizard has no API tokens yet, so the skills prepare files and plans for you to apply. They never sign in to your Lizard or see your
         data.
       </p>
+
+      <h2 id="from-ddl-to-dashboard-in-minutes">From DDL to dashboard in minutes</h2>
+      <p>
+        The fastest way to a complex dashboard is to give an agent your schema. With <code>lizard-dashboards</code> loaded, the DDL is all
+        it needs to know your tables, columns, keys, enums and indexes, and it writes a dashboard that would take an afternoon by hand.
+      </p>
+      <ol>
+        <li>
+          Export the schema, for example with <code>pg_dump --schema-only</code> or <code>mysqldump --no-data</code>, or copy the{" "}
+          <code>CREATE TABLE</code> statements.
+        </li>
+        <li>Paste it with your Lizard connection names and what you want to see.</li>
+        <li>Import the JSON it returns in Dashboards → Import.</li>
+      </ol>
+      <Code>{`Here is the DDL of orders_service (Postgres) and users_service (Postgres).
+Build a Lizard dashboard for the sales team: revenue and orders over time,
+top customers, orders by status, and revenue by country.`}</Code>
+      <p>From the DDL alone the agent knows enough to give you:</p>
+      <ul>
+        <li>Stat tiles, trends, breakdowns and detail tables, laid out on the grid.</li>
+        <li>A filter for every indexed and enum column, with autocomplete on long lists such as customers.</li>
+        <li>Joins across services wherever the keys line up, and the built-in date range on every panel.</li>
+        <li>SQL that passes values through safe filters, ready to import.</li>
+      </ul>
 
       <h2>Use a skill without installing it</h2>
       <p>

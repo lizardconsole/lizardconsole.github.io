@@ -173,7 +173,8 @@
                               "type": "string"
                             },
                             "value": {
-                              "type": "string"
+                              "type": "string",
+                              "minLength": 1
                             }
                           },
                           "required": [
@@ -241,10 +242,6 @@
               },
               "value": {
                 "type": "string"
-              },
-              "allowEmpty": {
-                "default": false,
-                "type": "boolean"
               }
             },
             "required": [
@@ -287,7 +284,8 @@
                               "type": "string"
                             },
                             "value": {
-                              "type": "string"
+                              "type": "string",
+                              "minLength": 1
                             }
                           },
                           "required": [
@@ -485,15 +483,11 @@
           },
           "y": {
             "type": "number"
-          },
-          "collapsed": {
-            "type": "boolean"
           }
         },
         "required": [
           "title",
-          "y",
-          "collapsed"
+          "y"
         ]
       }
     },
@@ -502,12 +496,19 @@
       "items": {
         "type": "object",
         "properties": {
+          "title": {
+            "type": "string"
+          },
+          "connections": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "spec": {
             "type": "object",
             "properties": {
-              "title": {
-                "type": "string"
-              },
               "query": {
                 "type": "object",
                 "properties": {
@@ -517,13 +518,6 @@
                       "single",
                       "federated"
                     ]
-                  },
-                  "connections": {
-                    "minItems": 1,
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
                   },
                   "sql": {
                     "type": "string",
@@ -541,7 +535,6 @@
                 },
                 "required": [
                   "target",
-                  "connections",
                   "sql",
                   "dialect"
                 ]
@@ -569,7 +562,11 @@
                           "donut",
                           "heatmap",
                           "gauge",
-                          "stat"
+                          "stat",
+                          "combo",
+                          "funnel",
+                          "treemap",
+                          "sankey"
                         ]
                       },
                       "xField": {
@@ -693,6 +690,102 @@
                     "required": [
                       "kind"
                     ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "document"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "pivot"
+                      },
+                      "rowField": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "columnField": {
+                        "type": "string"
+                      },
+                      "valueField": {
+                        "type": "string"
+                      },
+                      "aggregate": {
+                        "type": "string",
+                        "enum": [
+                          "sum",
+                          "count",
+                          "avg",
+                          "min",
+                          "max"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "rowField",
+                      "aggregate"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "flow"
+                      },
+                      "sourceField": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "targetField": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "labelField": {
+                        "type": "string"
+                      },
+                      "direction": {
+                        "type": "string",
+                        "enum": [
+                          "LR",
+                          "TB"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "sourceField",
+                      "targetField",
+                      "direction"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "html"
+                      },
+                      "field": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "field"
+                    ]
                   }
                 ]
               },
@@ -729,7 +822,6 @@
               }
             },
             "required": [
-              "title",
               "query",
               "view"
             ]
@@ -742,7 +834,7 @@
           "y": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 9007199254740991
+            "maximum": 100000
           },
           "w": {
             "type": "integer",
@@ -753,14 +845,11 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 200
-          },
-          "row": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 9007199254740991
           }
         },
         "required": [
+          "title",
+          "connections",
           "spec",
           "x",
           "y",

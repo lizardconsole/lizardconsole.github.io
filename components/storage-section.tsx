@@ -59,7 +59,7 @@ export function StorageSection() {
     <section id="storage" className="border-t border-border-primary bg-bg-secondary py-24 sm:py-32">
       <div className="container mx-auto grid grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
         <div>
-          <SectionHeader eyebrow="Storage and lakehouse" title="Your data lake, queried in place">
+          <SectionHeader eyebrow="Delta Lake and lakehouse" title="Your Delta Lake, queried in place">
             {`Point Lizard at a bucket and read Delta Lake tables, Parquet exports, Excel workbooks and anything else ${DUCKDB} understands, right where they live. Browse it, ask about it, chart it, and join it against your live databases.`}
           </SectionHeader>
 

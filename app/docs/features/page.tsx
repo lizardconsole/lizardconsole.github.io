@@ -256,6 +256,11 @@ export default function FeaturesPage() {
         A query worth keeping is worth reading. Saving a result produces a dashboard — a page of blocks, where a block is one query plus how
         to display it. Saved queries as a separate concept are gone; every saved result is a dashboard now, down to a single block.
       </p>
+      <p>
+        The <Link href="/docs/dashboards">Dashboards</Link> section covers views, <Link href="/docs/dashboards/variables">filters</Link>,{" "}
+        <Link href="/docs/dashboards/templates">query templates</Link> and <Link href="/docs/dashboards/permissions">permissions</Link> in
+        full.
+      </p>
       <ul>
         <li>
           <strong>Four views over the same query</strong> — table, chart, kanban, and gallery. Switching view never means rewriting the

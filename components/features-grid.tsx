@@ -261,7 +261,7 @@ export function FeaturesGrid() {
 
             <Cell
               index={1}
-              title="Query your data lake in place"
+              title="Query Delta Lake in place"
               desc="Delta Lake, Iceberg, Parquet, CSV and Excel straight from S3, GCS, Azure or a local folder, joined against live databases."
             >
               <FileList />
